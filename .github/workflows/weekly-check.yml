@@ -1,0 +1,23 @@
+name: Weekly source check
+
+on:
+  schedule:
+    - cron: "0 1 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate data structure
+        run: python3 tests/test_data.py
+      - name: Verify generated files are up to date
+        run: |
+          python3 scripts/build.py
+          git diff --exit-code
+      - name: Check source links
+        run: python3 scripts/check_sources.py
