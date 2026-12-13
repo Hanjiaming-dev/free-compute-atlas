@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>免费算力地图 · Free Compute Atlas</title>
+<meta name="description" content="面向中国大陆学生的正规免费算力清单：额度、绑卡要求、国内访问、AI 可调用性与过期时间，每条标注核查方式。">
+<style>
+:root{--bg:#f4f6f7;--surface:#ffffff;--ink:#1d2a30;--muted:#5c6f77;--line:#dbe4e8;--accent:#256d85;--warm:#c47b3a}
+@media(prefers-color-scheme:dark){:root{--bg:#12191c;--surface:#1a2429;--ink:#e6eef1;--muted:#9db2ba;--line:#2b3a41;--accent:#6fc3d9;--warm:#e0a05c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:860px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:30px;margin:0 0 8px;letter-spacing:.5px}
+h1 .en{color:var(--muted);font-size:17px;font-weight:500}
+.lede{color:var(--muted);line-height:1.75;margin:0 0 6px;max-width:44em}
+.updated{color:var(--warm);font-size:13px;font-weight:600;margin:0 0 26px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.filters button{padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:14px;cursor:pointer}
+.filters button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.filters button.on{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.count{color:var(--muted);font-size:13px;margin:10px 0 18px}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:12px}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.name{font-size:17px;font-weight:750}
+.name a{color:inherit;text-decoration:none}
+.name a:hover{color:var(--accent);text-decoration:underline}
+.cat{color:var(--muted);font-size:12.5px;margin-left:8px;font-weight:500}
+.badge{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.b-tested{background:#e2f0e6;color:#17663a}.b-official{background:#e3edf5;color:#1d5a8a}
+.b-unverified{background:#f7ecd4;color:#8a5d10}.b-pitfall{background:#f6e0dc;color:#9c2b1d}
+@media(prefers-color-scheme:dark){.b-tested{background:#17301f;color:#7dd79a}.b-official{background:#1c2f42;color:#8fc3e8}.b-unverified{background:#3a2f10;color:#fdd663}.b-pitfall{background:#3d1d1a;color:#f2b8b5}}
+.quota{font-size:15px;line-height:1.7;margin:10px 0 0}
+.meta{color:var(--muted);font-size:13.5px;line-height:1.75;margin:8px 0 0}
+.meta b{color:var(--ink);font-weight:650}
+.tags{margin-top:12px;display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:6px;background:var(--bg);color:var(--muted);border:1px solid var(--line)}
+footer{color:var(--muted);font-size:13px;line-height:1.8;margin-top:36px;border-top:1px solid var(--line);padding-top:18px}
+footer a{color:var(--accent)}
+@media(max-width:560px){main{padding:26px 14px 48px}h1{font-size:24px}.row{padding:15px 16px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1>免费算力地图 <span class="en">Free Compute Atlas</span></h1>
+<p class="lede">面向中国大陆学生的正规免费算力清单。每个平台写清额度、绑卡要求、国内能不能直连、AI 能不能调用、什么时候过期，并标注核查方式：实测、官方、待复核，还是避坑。</p>
+<p class="updated">数据更新于 2026-12-13 · 共 10 个平台</p>
+<div class="filters" id="filters"></div>
+<p class="count" id="count"></p>
+<div id="list"></div>
+<footer>
+<p>只收录正规渠道，不含多账号、绕验证等玩法。额度以各平台官网实时页面为准；发现信息过期，欢迎到 GitHub 仓库提 issue 或 PR。</p>
+<p>数据文件：<a href="https://github.com/Hanjiaming-dev/free-compute-atlas/blob/main/data/platforms.json">data/platforms.json</a>（结构化 JSON，可直接被程序和 AI agent 读取）</p>
+</footer>
+</main>
+<script>
+var DATA={"audience": "中国大陆学生", "platforms": [{"best_for": "训练模型、跑比赛、批量实验", "category": "GPU 训练", "caveats": "热门时段可能排队；额度按周重置", "id": "kaggle", "name": "Kaggle Notebooks", "quota": "2× Tesla T4（各 16GB 显存），GPU 约 30 小时/周，TPU 约 20 小时/周，单次最长约 12 小时", "requirements": "手机号验证，不用绑卡", "tags": ["nocard", "agent", "gpu"], "url": "https://www.kaggle.com", "verification": {"date": "2026-12-11", "level": "tested", "note": "实际提交任务跑通 T4"}}, {"best_for": "国内直连跑模型、下载模型", "category": "GPU 训练", "caveats": "36 小时用完不补；AMD 活动登记截止 2026-12-31；Notebook 禁止远程调用，只能在网页里用", "id": "modelscope", "name": "阿里魔搭 ModelScope", "quota": "A10 24GB 显存 36 小时（一次性）+ 8 核 32GB CPU 长期免费；AMD 活动另有 192GB 显存 100 小时", "requirements": "绑定阿里云账号并实名，不用绑卡", "tags": ["nocard", "china", "gpu"], "url": "https://modelscope.cn", "verification": {"date": "2026-12-13", "level": "tested", "note": "账号实测额度到账"}}, {"best_for": "快速试代码、小模型", "category": "GPU 训练", "caveats": "用多了会被暂停 GPU 一天以上；国内访问不稳定", "id": "colab", "name": "Google Colab", "quota": "T4 16GB 显存，单次最长 12 小时，免费额度官方不公布、动态调整", "requirements": "Google 账号，不用绑卡", "tags": ["nocard", "gpu"], "url": "https://colab.research.google.com", "verification": {"date": "2026-12-13", "level": "official", "note": "官方 FAQ"}}, {"best_for": "部署模型服务、临时调用强显卡", "category": "GPU 服务", "caveats": "超额按秒扣费，必须设预算上限", "id": "modal", "name": "Modal", "quota": "每月 $30 免费计算额度，可换约 50 小时 T4 或约 7.6 小时 H100（仅 GPU 部分）", "requirements": "需要绑支付方式", "tags": ["agent", "gpu"], "url": "https://modal.com/pricing", "verification": {"date": "2026-12-13", "level": "official", "note": "官方定价页"}}, {"best_for": "给模型做在线演示", "category": "演示托管", "caveats": "额度只够演示，不适合训练", "id": "huggingface-zerogpu", "name": "Hugging Face ZeroGPU", "quota": "免费账号 5 分钟/天共享 GPU（RTX Pro 6000，默认 48GB 显存），可托管 2 个演示应用", "requirements": "邮箱验证且账号满 30 天，不用绑卡", "tags": ["nocard", "gpu"], "url": "https://huggingface.co/docs/hub/spaces-zerogpu", "verification": {"date": "2026-12-13", "level": "official", "note": "官方文档"}}, {"best_for": "云端写代码", "category": "云端开发机", "caveats": "官网对免费额度的说法前后不一致，正式收录前需实测", "id": "lightning-ai", "name": "Lightning AI", "quota": "1 台免费 CPU 开发机（每 4 小时需重启）；注册赠送额度说法不一，最高约 $30，其中大头要绑卡解锁", "requirements": "不用绑卡可注册", "tags": ["nocard", "gpu"], "url": "https://lightning.ai/pricing", "verification": {"date": "2026-12-13", "level": "unverified", "note": "官网定价页，结论不确定"}}, {"best_for": "部署演示、跑数据处理、给 AI 当工作台", "category": "云端开发机", "caveats": "没有 GPU；闲置自动休眠，访问可唤醒", "id": "instabox", "name": "InstaBox", "quota": "免费机器 4 核 CPU / 8GB 内存 / 20GB 持久盘，带 Docker，可发布公网演示页", "requirements": "GitHub 账号注册，不用绑卡", "tags": ["nocard", "agent"], "url": "https://instabox.sh", "verification": {"date": "2026-12-12", "level": "tested", "note": "实际创建并部署验证，费用 $0"}}, {"best_for": "长期在线的服务器、建站、定时任务", "category": "云服务器", "caveats": "300 元券不能抵 99 元学生机；学生认证约 30 天需续期", "id": "aliyun-university", "name": "阿里云高校计划", "quota": "学生每年 300 元无门槛抵扣金（有效期 1 年）+ 99 元/年学生服务器（2 核 2GB）", "requirements": "实名 + 学信网学生认证", "tags": ["nocard", "china", "agent", "student"], "url": "https://help.aliyun.com/zh/document_detail/2881975.html", "verification": {"date": "2026-12-13", "level": "official", "note": "阿里云帮助中心"}}, {"best_for": "云服务器、数据库、练手项目", "category": "云额度", "caveats": "额度用完订阅停用；GPU 配额不保证", "id": "azure-students", "name": "Azure for Students", "quota": "学生 $100 云额度 / 12 个月，在读期间每年可续领", "requirements": "学校邮箱验证学生身份，不用绑卡", "tags": ["nocard", "agent", "student"], "url": "https://azure.microsoft.com/en-gb/free/students", "verification": {"date": "2026-12-13", "level": "official", "note": "微软官方页"}}, {"best_for": "有国际信用卡的人", "category": "云服务器", "caveats": "国内学生多数卡在绑卡验证这一步；没有国际信用卡就别浪费时间", "id": "oracle-cloud", "name": "Oracle Cloud 免费层", "quota": "ARM 服务器 2 核 12GB 长期免费，看起来很香", "requirements": "注册必须绑 Visa/Mastercard 做验证", "tags": ["agent"], "url": "https://www.oracle.com/cloud/free/", "verification": {"date": "2026-12-11", "level": "pitfall", "note": "实际注册被绑卡验证卡住"}}], "updated_at": "2026-12-13"};
+var LEVELS={tested:"实测",official:"官方",unverified:"待复核",pitfall:"避坑"};
+var TAGS={nocard:"无需信用卡",china:"国内直连",agent:"AI 可调用",student:"学生专属",gpu:"有 GPU"};
+var FILTERS=[["all","全部"],["nocard","无需信用卡"],["china","国内直连"],["agent","AI 可调用"],["student","学生专属"],["gpu","有 GPU"]];
+var current="all";
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function render(){
+  document.querySelectorAll("#filters button").forEach(function(b){b.classList.toggle("on",b.dataset.f===current);});
+  var rows=DATA.platforms.filter(function(p){return current==="all"||p.tags.indexOf(current)>=0;});
+  document.getElementById("count").textContent="当前显示 "+rows.length+" 个平台";
+  document.getElementById("list").innerHTML=rows.map(function(p){
+    var v=p.verification;
+    return '<article class="row"><div class="top"><span class="name"><a href="'+p.url+'" target="_blank" rel="noopener">'+esc(p.name)+'</a><span class="cat">'+esc(p.category)+'</span></span>'
+      +'<span class="badge b-'+v.level+'">'+LEVELS[v.level]+" · "+v.date+'</span></div>'
+      +'<p class="quota">'+esc(p.quota)+'</p>'
+      +'<p class="meta"><b>门槛</b> '+esc(p.requirements)+'　<b>适合</b> '+esc(p.best_for)+'<br><b>注意</b> '+esc(p.caveats)+'<br><b>核查</b> '+esc(v.note)+'</p>'
+      +'<div class="tags">'+p.tags.map(function(t){return '<span class="tag">'+TAGS[t]+'</span>';}).join("")+'</div></article>';
+  }).join("");
+}
+var box=document.getElementById("filters");
+FILTERS.forEach(function(f){
+  var b=document.createElement("button");b.textContent=f[1];b.dataset.f=f[0];
+  b.addEventListener("click",function(){current=f[0];render();});
+  box.appendChild(b);
+});
+render();
+</script>
+</body>
+</html>
