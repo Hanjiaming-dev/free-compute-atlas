@@ -5,7 +5,7 @@
 **在线筛选版**（可按“无需信用卡 / 国内直连 / AI 可调用 / 学生专属 / 有 GPU”过滤）：
 https://hanjiaming-dev.github.io/free-compute-atlas/
 
-> 数据更新于 2026-12-13。额度以各平台官网实时页面为准。
+> 数据更新于 2026-12-15。额度以各平台官网实时页面为准。
 
 ## 清单
 
@@ -14,6 +14,9 @@ https://hanjiaming-dev.github.io/free-compute-atlas/
 |---|---|---|---|---|
 | [Kaggle Notebooks](https://www.kaggle.com) | 2× Tesla T4（各 16GB 显存），GPU 约 30 小时/周，TPU 约 20 小时/周，单次最长约 12 小时 | 手机号验证，不用绑卡 | 无需信用卡、AI 可调用、有 GPU | 实测 2026-12-11 |
 | [阿里魔搭 ModelScope](https://modelscope.cn) | A10 24GB 显存 36 小时（一次性）+ 8 核 32GB CPU 长期免费；AMD 活动另有 192GB 显存 100 小时 | 绑定阿里云账号并实名，不用绑卡 | 无需信用卡、国内直连、有 GPU | 实测 2026-12-13 |
+| [腾讯云 Cloud Studio](https://cloudstudio.net) | 新版按机时计费：首次绑定腾讯云账号送 20 机时，每日签到领 2 机时（7 天内有效）；T4 16GB 显存扣 1.2 机时/小时，A10 24GB 扣 3.3 机时/小时（新版口径待官方页复核） | 微信登录并绑定实名腾讯云账号，不用绑卡 | 无需信用卡、国内直连、有 GPU | 待复核 2026-12-15 |
+| [百度 AI Studio（飞桨星河社区）](https://aistudio.baidu.com) | 每日运行 Notebook 项目赠送算力卡：官方帮助文档称 V100 16GB 扣 0.5 点/小时、32GB 扣 1 点/小时；每日赠送点数官方新旧说法不一（旧文档称每天 12 小时，近期第三方称 8 点/天），待复核 | 百度账号登录，国内直连，不用绑卡 | 无需信用卡、国内直连、有 GPU | 待复核 2026-12-15 |
+| [阿里云 PAI-DSW](https://help.aliyun.com/en/pai/product-overview/free-trial-guide) | 新用户免费试用：750 CU-小时/3 个月（每月 250，未用完月底过期），A10 24GB 显存机型扣 6.991 CU/小时，约可跑 107 小时 | 阿里云账号实名，DSW 新用户（从未建过实例）才能领，不用绑卡 | 无需信用卡、国内直连、有 GPU | 官方 2026-12-15 |
 | [Google Colab](https://colab.research.google.com) | T4 16GB 显存，单次最长 12 小时，免费额度官方不公布、动态调整 | Google 账号，不用绑卡 | 无需信用卡、有 GPU | 官方 2026-12-13 |
 | [Modal](https://modal.com/pricing) | 每月 $30 免费计算额度，可换约 50 小时 T4 或约 7.6 小时 H100（仅 GPU 部分） | 需要绑支付方式 | AI 可调用、有 GPU | 官方 2026-12-13 |
 | [Hugging Face ZeroGPU](https://huggingface.co/docs/hub/spaces-zerogpu) | 免费账号 5 分钟/天共享 GPU（RTX Pro 6000，默认 48GB 显存），可托管 2 个演示应用 | 邮箱验证且账号满 30 天，不用绑卡 | 无需信用卡、有 GPU | 官方 2026-12-13 |
